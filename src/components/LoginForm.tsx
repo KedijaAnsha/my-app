@@ -14,48 +14,40 @@ const LoginForm: React.FC = () => {
     }
 
     setError("");
-    console.log("Login Successful:", { email, password });
     alert("Logged in successfully!");
   };
 
   return (
-    <div className="max-w-sm mx-auto bg-white p-8 rounded-2xl shadow-md mt-16">
-      <h2 className="text-2xl font-semibold text-center mb-6 text-gray-700">Login</h2>
-      {error && <p className="text-red-500 text-sm mb-3 text-center">{error}</p>}
+    <div className="login-container">
+      <h2>Login</h2>
+      {error && <p className="error-message">{error}</p>}
 
       <form onSubmit={handleSubmit}>
-        <label className="block mb-3">
-          <span className="text-gray-700">Email</span>
+        <div className="form-group">
+          <label>Email</label>
           <input
             type="email"
+            placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
-            className="w-full p-2 mt-1 border rounded-lg focus:outline-none focus:ring focus:ring-blue-300"
           />
-        </label>
+        </div>
 
-        <label className="block mb-5">
-          <span className="text-gray-700">Password</span>
+        <div className="form-group">
+          <label>Password</label>
           <input
             type="password"
+            placeholder="••••••••"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="••••••••"
-            className="w-full p-2 mt-1 border rounded-lg focus:outline-none focus:ring focus:ring-blue-300"
           />
-        </label>
+        </div>
 
-        <button
-          type="submit"
-          className="w-full bg-blue-500 text-white p-2 rounded-lg hover:bg-blue-600 transition-colors"
-        >
-          Login
-        </button>
+        <button type="submit">Login</button>
       </form>
 
-      <p className="text-sm text-center text-gray-600 mt-4">
-        Don't have an account? <a href="#" className="text-blue-500 hover:underline">Sign up</a>
+      <p className="signup-text">
+        Don’t have an account? <a href="#">Sign up</a>
       </p>
     </div>
   );
